@@ -386,6 +386,12 @@ This follows Domain-Driven Design principles - a shared language reduces miscomm
 
 ---
 
+## Decision Records
+
+Significant workflow decisions are documented as Architectural Decision Records (ADRs) in the `adr/` folder. Use the template at `templates/adr-template.md`. Files are named `NNNN-short-title.md` (e.g., `0001-use-openapi-as-shared-contract.md`).
+
+---
+
 ## Open Questions
 
 1. How should multi-language content flow from Contentful through forms?
