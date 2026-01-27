@@ -1,263 +1,27 @@
 # Best Practices for UX/Service Designers
 
-Best practices for Figma organization, USWDS design kit usage, OOUX/ORCA methodology, and service blueprints.
-
 **Last Updated:** 2026-01-27
 
----
+This document is organized by common tasks. Jump to the section that matches what you're trying to do:
 
-## Figma Organization
-
-### File Naming Conventions
-
-Use consistent, descriptive names that help team members locate files quickly.
-
-**Recommended pattern:** `[Project] – [Type] – [Feature] (version)`
-
-| Example | Purpose |
-|---------|---------|
-| `SafetyNet – DS` | Design system library |
-| `SafetyNet – Wireframes – Income Verification` | Wireframes for a feature |
-| `SafetyNet – UI – Application Flow v2` | High-fidelity mockups |
-| `SafetyNet – Prototype – Eligibility Screener` | Interactive prototype |
-| `SafetyNet – Research – User Interviews` | Research artifacts |
-
-**Avoid:** Generic names like "Design Copy New 2 FINAL" or "Screen 1"
-
-### Component Naming
-
-Use slash-separated naming to create hierarchical organization in the assets panel:
-
-```
-Button / Primary / Default
-Button / Primary / Hover
-Button / Primary / Disabled
-Button / Secondary / Default
-Icon / Navigation / Menu
-Icon / Navigation / Close
-Form / Input / Text / Default
-Form / Input / Text / Error
-```
-
-**Benefits:**
-- Components group logically in the assets panel
-- Easy to find related variants
-- Clear relationship between states
-
-### Page Structure Within Files
-
-Organize pages within a Figma file to separate concerns:
-
-```
-📄 Cover (thumbnail + metadata)
-📄 Components (local components for this file)
-📄 Wireframes
-📄 Design – Desktop
-📄 Design – Mobile
-📄 Prototype Flows
-📄 Archive (old iterations, kept for reference)
-```
-
-**Don't mix** wireframes, final UI, and prototypes on the same page—it creates confusion about what's current.
-
-### Layer Naming
-
-- Use descriptive names: `Header Nav` not `Frame 47`
-- Use consistent casing: camelCase or kebab-case, pick one
-- Name auto-layout frames by their content: `Card Stack` not `Auto Layout 3`
-- Avoid abbreviations unless widely understood
-
-### Team Libraries
-
-| Library Type | Contents | Publish To |
-|--------------|----------|------------|
-| **Foundation** | Colors, typography, spacing, icons | All projects |
-| **Components** | Buttons, inputs, cards, navigation | All projects |
-| **Patterns** | Common layouts, form sections | Project-specific |
-
-**Tips:**
-- Publish only stable, reviewed components to team libraries
-- Use branches for work-in-progress component updates
-- Document components with descriptions and usage notes
+| I need to... | Go to |
+|--------------|-------|
+| Understand a service end-to-end | [Mapping a Service](#mapping-a-service-end-to-end) |
+| Define the objects users interact with | [Defining System Objects](#defining-system-objects-ooux) |
+| Set up my Figma workspace | [Organizing Figma](#organizing-your-figma-workspace) |
+| Design accessible forms | [Designing Forms](#designing-accessible-forms) |
+| Build a design system | [Building a Design System](#building-a-design-system) |
+| Hand off designs to developers | [Developer Handoff](#handing-off-to-developers) |
 
 ---
 
-## USWDS Design Kit
+## Mapping a Service End-to-End
 
-### Getting Started
+**Use when:** Designing a new service, diagnosing pain points, or aligning cross-functional teams.
 
-The USWDS team provides an official Figma design kit with 42+ components built using USWDS design tokens.
+### What is a Service Blueprint?
 
-| Resource | Link |
-|----------|------|
-| USWDS Design Kit Beta | https://www.figma.com/community/file/1440921849343185329/uswds-design-kit-beta |
-| USWDS Design System (Truss) | https://www.figma.com/community/file/836611771720754351/u-s-web-design-system-uswds |
-| Getting Started for Designers | https://designsystem.digital.gov/documentation/getting-started-for-designers/ |
-
-### Why Use USWDS
-
-- **Accessibility built-in**: Components meet WCAG 2.0 AA and Section 508
-- **Consistency with code**: Developers use the same component library
-- **Legal compliance**: Meets 21st Century IDEA requirements
-- **Mobile-friendly**: Responsive components out of the box
-
-### Form Design with USWDS
-
-Follow these accessibility-first form design practices:
-
-| Practice | Why |
-|----------|-----|
-| **Vertical layouts** | Easier to scan for users with limited vision |
-| **Group related fields** | Use fieldsets with legends for screen readers |
-| **Mark required fields** | Red asterisk (*) with explanatory text |
-| **Avoid disabled states** | Low contrast, not focusable, poor screen reader support |
-| **Keep HTML order = visual order** | Screen readers follow HTML, not CSS |
-
-**Instead of disabled states:** Keep form elements enabled, provide contextual helper text, and show helpful error messages.
-
-### Customizing USWDS
-
-If you customize USWDS components:
-- Review the "Accessibility" section in the USWDS documentation for that component
-- Test with screen readers (VoiceOver, NVDA)
-- Maintain color contrast ratios (4.5:1 for normal text, 3:1 for large text)
-- Document deviations from standard USWDS in your design system
-
----
-
-## OOUX and ORCA Methodology
-
-OOUX (Object-Oriented UX) is a methodology that aligns design with how users naturally think—in objects, not actions.
-
-### Why OOUX?
-
-- **Matches mental models**: Users think in nouns (documents, applications, accounts), not verbs
-- **Aligns with development**: Developers also think in objects (entities, models, resources)
-- **Reduces miscommunication**: Creates shared vocabulary across UX, content, and engineering
-- **Scales for complexity**: Breaks complex systems into manageable, understandable pieces
-
-### The ORCA Process
-
-ORCA is a 15-step framework for applying OOUX. The four main phases:
-
-```
-┌─────────────────────────────────────────────────────────────────┐
-│  O - Objects         Identify the nouns in your system         │
-├─────────────────────────────────────────────────────────────────┤
-│  R - Relationships   Map how objects connect to each other     │
-├─────────────────────────────────────────────────────────────────┤
-│  C - CTAs            Define what users DO with each object     │
-├─────────────────────────────────────────────────────────────────┤
-│  A - Attributes      Detail what each object is made of        │
-└─────────────────────────────────────────────────────────────────┘
-```
-
-### Step 1: Objects (Noun Foraging)
-
-Review research artifacts and extract all the **nouns** users mention:
-
-**Sources to mine:**
-- User interview transcripts
-- Support tickets
-- Existing documentation
-- Competitor products
-- Stakeholder requirements
-
-**Group similar nouns:**
-```
-Application, Submission, Request, Case → "Application"
-Document, File, Attachment, Upload → "Document"
-```
-
-**Identify core objects** (usually 5-15 for a product):
-- Application
-- Applicant
-- Document
-- Benefit
-- Case Worker
-
-### Step 2: Relationships
-
-Map how objects relate to each other with cardinality:
-
-```
-┌─────────────┐         ┌─────────────┐
-│  Applicant  │ 1 ──── * │ Application │
-└─────────────┘         └─────────────┘
-      │                       │
-      │ 1                     │ *
-      │                       │
-      ▼ *                     ▼ *
-┌─────────────┐         ┌─────────────┐
-│  Document   │ * ──── * │   Benefit   │
-└─────────────┘         └─────────────┘
-
-Key: 1 = one, * = many
-```
-
-**Questions to answer:**
-- Can an Applicant have multiple Applications?
-- Does a Document belong to an Application or an Applicant?
-- What's the relationship between Benefits and Applications?
-
-### Step 3: CTAs (Calls to Action)
-
-For each object, list what users can **do** with it:
-
-| Object | CTAs |
-|--------|------|
-| Application | Create, Edit, Submit, Withdraw, View Status |
-| Document | Upload, Download, Delete, Replace |
-| Applicant | Register, Update Profile, Reset Password |
-| Benefit | View Details, Calculate Eligibility, Enroll |
-
-**Consider user roles:** Different users may have different CTAs for the same object (applicant vs. case worker).
-
-### Step 4: Attributes
-
-Detail what makes up each object:
-
-```
-Application
-├── applicationId (system-generated)
-├── status (draft, submitted, under review, approved, denied)
-├── submittedDate
-├── applicant (reference to Applicant)
-├── documents (reference to Documents[])
-├── programType
-├── householdSize
-└── annualIncome
-```
-
-### The Object Map
-
-The final output is an **Object Map**—a visual artifact that shows:
-- All objects and their attributes
-- Relationships between objects
-- CTAs for each object
-
-| Resource | Link |
-|----------|------|
-| OOUX Quick Start | https://ooux.com/resources/quickstart |
-| Miro ORCA Template | https://miro.com/templates/ooux-orca-process/ |
-| Figma ORCA Template | https://www.figma.com/community/file/1184428250626254821/orca-object-map-template-ooux |
-| Object-Oriented UX Article | https://alistapart.com/article/object-oriented-ux/ |
-
-### OOUX Best Practices
-
-- **Start early**: Do ORCA before wireframes, not after
-- **Include developers**: They'll validate the data model alignment
-- **Use research**: Ground objects in user language, not internal jargon
-- **Iterate**: Refine the object map as you learn more
-- **Share widely**: The object map is a communication tool for the whole team
-
----
-
-## Service Blueprints
-
-Service blueprints visualize the end-to-end service experience, showing both customer-facing and behind-the-scenes processes.
-
-### Blueprint Components
+A service blueprint visualizes the entire service experience—what users see and do, plus the behind-the-scenes processes that support them.
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
@@ -278,125 +42,371 @@ Service blueprints visualize the end-to-end service experience, showing both cus
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-### When to Create a Blueprint
-
-- Designing a new service end-to-end
-- Diagnosing pain points in an existing service
-- Aligning cross-functional teams on how a service works
-- Identifying automation or improvement opportunities
-
-### Best Practices
-
-| Practice | Description |
-|----------|-------------|
-| **Limit scope** | One blueprint per core service—don't combine multiple services |
-| **Ground in research** | Use real data: workflow records, customer feedback, support logs |
-| **Collaborate cross-functionally** | Include content, engineering, operations, support |
-| **Balance detail and clarity** | Capture essence without overwhelming—you can create detailed sub-blueprints |
-| **Make it actionable** | Use the blueprint to drive decisions, not just document |
-| **Keep it updated** | Review when service offerings or customer expectations change |
-
-### Blueprint Example Structure
-
-For an application submission service:
+### Example: Application Submission Service
 
 | Phase | Customer Action | Frontstage | Backstage | Support Process |
 |-------|----------------|------------|-----------|-----------------|
-| **Start** | Visits website | Landing page loads | - | CMS, CDN |
-| **Eligibility** | Answers screener questions | Screener form | Eligibility rules engine | Rules database |
-| **Apply** | Fills out application | Form with validation | Draft saved to DB | Application API |
-| **Submit** | Clicks submit | Confirmation screen | Application queued | Queue system |
-| **Review** | Waits | Status emails | Case worker reviews | Case management system |
-| **Decision** | Receives decision | Decision letter | Benefits enrolled | Benefits system |
+| **Start** | Visits website | Landing page | - | CMS, CDN |
+| **Eligibility** | Answers screener | Screener form | Rules engine | Rules database |
+| **Apply** | Fills application | Form validation | Draft saved | Application API |
+| **Submit** | Clicks submit | Confirmation | Queued | Queue system |
+| **Review** | Waits | Status emails | Case worker reviews | Case management |
+| **Decision** | Gets decision | Decision letter | Benefits enrolled | Benefits system |
 
-### Tools for Service Blueprints
+### Best Practices
 
-| Tool | Notes |
-|------|-------|
-| **Miro** | Collaborative, good for workshops |
-| **Figma/FigJam** | Keeps blueprints near designs |
-| **Lucidchart** | Structured diagramming |
-| **Physical sticky notes** | Best for initial workshops |
+| Do | Don't |
+|----|-------|
+| One blueprint per service | Combine multiple services in one |
+| Ground in real data (logs, feedback) | Make assumptions without research |
+| Include cross-functional stakeholders | Create in isolation |
+| Keep it actionable | Let it become shelfware |
+| Update when service changes | Treat as a one-time artifact |
 
----
+### Tools
 
-## Design Tokens and Developer Handoff
+| Tool | Best for |
+|------|----------|
+| **Miro** | Collaborative workshops |
+| **Figma/FigJam** | Keeping blueprints near designs |
+| **Physical sticky notes** | Initial discovery sessions |
 
-### What Are Design Tokens?
+### Resources
 
-Design tokens are the smallest pieces of your design system—colors, spacing, typography, shadows—stored as named values that can be used in both design and code.
-
-```
-Token Name              Value           Usage
-─────────────────────────────────────────────────────
-color.primary.base      #0050d8         Primary buttons, links
-color.primary.dark      #1a4480         Primary button hover
-spacing.md              16px            Standard padding
-font.size.body          16px            Body text
-border.radius.md        4px             Card corners
-```
-
-### Tokens Studio Workflow
-
-Use Tokens Studio to sync tokens between Figma and code:
-
-```
-Figma (Tokens Studio plugin)
-    ↓ Sync to GitHub
-tokens.json (single source of truth)
-    ↓ Style Dictionary / build pipeline
-CSS variables / Tailwind config / USWDS overrides
-```
-
-| Resource | Link |
-|----------|------|
-| Tokens Studio | https://tokens.studio/ |
-| Tokens Studio GitHub Plugin | https://github.com/tokens-studio/figma-plugin |
-
-### Handoff Best Practices
-
-| Practice | Why |
-|----------|-----|
-| **Use Figma Dev Mode** | Developers can inspect designs, copy CSS, see spacing |
-| **Annotate interactions** | Document hover states, transitions, edge cases |
-| **Link to documentation** | Reference USWDS component docs for standard components |
-| **Provide responsive specs** | Show how designs adapt across breakpoints |
-| **Include real content** | Pull from Contentful so devs see actual text lengths |
-
----
-
-## Resources
-
-### Figma
-- [Figma Best Practices](https://www.figma.com/best-practices/)
-- [Components, Styles, and Libraries](https://www.figma.com/best-practices/components-styles-and-shared-libraries/)
-- [Team, Project, and File Organization](https://www.figma.com/best-practices/team-file-organization/)
-- [Name and Organize Components](https://help.figma.com/hc/en-us/articles/360038663994-Name-and-organize-components)
-
-### USWDS
-- [Getting Started for Designers](https://designsystem.digital.gov/documentation/getting-started-for-designers/)
-- [Form Component](https://designsystem.digital.gov/components/form/)
-- [Accessible Design Using USWDS](https://www.section508.gov/develop/accessible-design-using-uswds/)
-
-### OOUX/ORCA
-- [What is OOUX](https://ooux.com/what-is-ooux)
-- [Introducing ORCA](https://ooux.com/resources/introducing-orca-the-third-diamond-in-your-ux-process)
-- [OOUX Quick Start](https://ooux.com/resources/quickstart)
-
-### Service Design
 - [Service Blueprint Tool](https://servicedesigntools.org/tools/service-blueprint)
 - [Service Blueprint Best Practices](https://www.emergeagency.com/insights/detail/service-design-blueprint-best-practices-examples/)
 
 ---
 
+## Defining System Objects (OOUX)
+
+**Use when:** Starting a new product/feature, aligning with developers on data models, or creating shared vocabulary.
+
+### What is OOUX?
+
+Object-Oriented UX (OOUX) defines the **objects** users interact with before designing screens. This aligns UX with how users think (in nouns) and how developers build (in entities).
+
+### The ORCA Process
+
+| Step | What You Do | Output |
+|------|-------------|--------|
+| **O - Objects** | Extract nouns from research | List of core objects |
+| **R - Relationships** | Map how objects connect | Relationship diagram |
+| **C - CTAs** | Define actions per object | Action list by object |
+| **A - Attributes** | Detail object properties | Attribute list |
+
+### Step 1: Objects (Noun Foraging)
+
+Mine research artifacts for nouns:
+- User interview transcripts
+- Support tickets
+- Existing documentation
+- Stakeholder requirements
+
+Group similar nouns:
+```
+Application, Submission, Request, Case → "Application"
+Document, File, Attachment, Upload → "Document"
+```
+
+Identify 5-15 core objects for your product.
+
+### Step 2: Relationships
+
+Map cardinality between objects:
+
+```
+┌─────────────┐         ┌─────────────┐
+│  Applicant  │ 1 ──── * │ Application │
+└─────────────┘         └─────────────┘
+      │                       │
+      │ 1                     │ *
+      ▼ *                     ▼ *
+┌─────────────┐         ┌─────────────┐
+│  Document   │ * ──── * │   Benefit   │
+└─────────────┘         └─────────────┘
+```
+
+### Step 3: CTAs (Calls to Action)
+
+List what users do with each object:
+
+| Object | CTAs |
+|--------|------|
+| Application | Create, Edit, Submit, Withdraw, View Status |
+| Document | Upload, Download, Delete, Replace |
+| Benefit | View Details, Calculate Eligibility, Enroll |
+
+Consider different user roles (applicant vs. case worker).
+
+### Step 4: Attributes
+
+Define what each object contains:
+
+```
+Application
+├── applicationId
+├── status (draft, submitted, approved, denied)
+├── submittedDate
+├── applicant (→ Applicant)
+├── documents (→ Document[])
+└── householdSize
+```
+
+### Best Practices
+
+| Do | Don't |
+|----|-------|
+| Do ORCA before wireframes | Retrofit objects after designing |
+| Include developers | Create in a silo |
+| Use user language | Use internal jargon |
+| Iterate as you learn | Treat as fixed |
+
+### Templates
+
+| Template | Link |
+|----------|------|
+| Miro ORCA Template | https://miro.com/templates/ooux-orca-process/ |
+| Figma ORCA Template | https://www.figma.com/community/file/1184428250626254821 |
+
+### Resources
+
+- [OOUX Quick Start](https://ooux.com/resources/quickstart)
+- [What is OOUX](https://ooux.com/what-is-ooux)
+- [Object-Oriented UX (A List Apart)](https://alistapart.com/article/object-oriented-ux/)
+
+---
+
+## Organizing Your Figma Workspace
+
+**Use when:** Setting up a new project, onboarding team members, or improving team collaboration.
+
+### File Naming
+
+**Pattern:** `[Project] – [Type] – [Feature] (version)`
+
+| Example | Type |
+|---------|------|
+| `SafetyNet – DS` | Design system |
+| `SafetyNet – Wireframes – Income Verification` | Wireframes |
+| `SafetyNet – UI – Application Flow v2` | High-fidelity |
+| `SafetyNet – Prototype – Eligibility Screener` | Prototype |
+| `SafetyNet – Research – User Interviews` | Research |
+
+**Avoid:** "Design Copy New 2 FINAL", "Screen 1"
+
+### Page Structure
+
+Organize pages within a file:
+
+```
+📄 Cover (thumbnail + metadata)
+📄 Components (local to this file)
+📄 Wireframes
+📄 Design – Desktop
+📄 Design – Mobile
+📄 Prototype Flows
+📄 Archive (old iterations)
+```
+
+Don't mix wireframes, final UI, and prototypes on the same page.
+
+### Component Naming
+
+Use slash-separated names for hierarchy:
+
+```
+Button / Primary / Default
+Button / Primary / Hover
+Button / Secondary / Default
+Form / Input / Text / Default
+Form / Input / Text / Error
+Icon / Navigation / Menu
+```
+
+### Layer Naming
+
+| Do | Don't |
+|----|-------|
+| `Header Nav` | `Frame 47` |
+| `Card Stack` | `Auto Layout 3` |
+| Consistent casing | Mixed styles |
+
+### Resources
+
+- [Figma Best Practices](https://www.figma.com/best-practices/)
+- [Team, Project, and File Organization](https://www.figma.com/best-practices/team-file-organization/)
+- [Name and Organize Components](https://help.figma.com/hc/en-us/articles/360038663994)
+
+---
+
+## Designing Accessible Forms
+
+**Use when:** Creating any form interface, especially for government services.
+
+### Use the USWDS Design Kit
+
+The U.S. Web Design System provides accessible, Section 508-compliant components.
+
+| Resource | Link |
+|----------|------|
+| USWDS Design Kit Beta | https://www.figma.com/community/file/1440921849343185329 |
+| USWDS (Truss version) | https://www.figma.com/community/file/836611771720754351 |
+| Getting Started | https://designsystem.digital.gov/documentation/getting-started-for-designers/ |
+
+### Form Layout Best Practices
+
+| Do | Why |
+|----|-----|
+| **Use vertical layouts** | Easier to scan for users with limited vision |
+| **Group related fields** | Fieldsets + legends help screen readers |
+| **Mark required fields** | Red asterisk (*) with explanatory text |
+| **Match HTML order to visual order** | Screen readers follow HTML |
+
+### Avoid Disabled States
+
+Disabled form elements have:
+- Low color contrast
+- No screen reader feedback
+- Can't receive keyboard focus
+
+**Instead:** Keep elements enabled, show contextual help text, and provide clear error messages.
+
+### Customizing USWDS
+
+If you modify standard components:
+- Check the "Accessibility" section in USWDS docs
+- Test with VoiceOver and NVDA
+- Maintain contrast ratios (4.5:1 normal text, 3:1 large text)
+- Document deviations
+
+### Resources
+
+- [Form Component (USWDS)](https://designsystem.digital.gov/components/form/)
+- [Accessible Design Using USWDS](https://www.section508.gov/develop/accessible-design-using-uswds/)
+
+---
+
+## Building a Design System
+
+**Use when:** Creating reusable components, syncing design with code, or scaling design across products.
+
+### Team Library Structure
+
+| Library | Contents | Scope |
+|---------|----------|-------|
+| **Foundations** | Colors, typography, spacing, icons | All projects |
+| **Components** | Buttons, inputs, cards, navigation | All projects |
+| **Patterns** | Common layouts, form sections | Project-specific |
+
+**Tips:**
+- Only publish stable, reviewed components
+- Use branches for work-in-progress
+- Add descriptions and usage notes to components
+
+### Design Tokens
+
+Tokens are named values (colors, spacing, typography) that work in both Figma and code.
+
+```
+Token                   Value         Usage
+───────────────────────────────────────────────
+color.primary.base      #0050d8       Primary buttons
+color.primary.dark      #1a4480       Button hover
+spacing.md              16px          Standard padding
+border.radius.md        4px           Card corners
+```
+
+### Tokens Studio Workflow
+
+Sync tokens between Figma and code:
+
+```
+Figma (Tokens Studio plugin)
+    ↓ Sync to GitHub
+tokens.json (source of truth)
+    ↓ Style Dictionary
+CSS variables / Tailwind / USWDS overrides
+```
+
+| Tool | Link |
+|------|------|
+| Tokens Studio | https://tokens.studio/ |
+| GitHub Plugin | https://github.com/tokens-studio/figma-plugin |
+
+### Resources
+
+- [Components, Styles, and Libraries](https://www.figma.com/best-practices/components-styles-and-shared-libraries/)
+
+---
+
+## Handing Off to Developers
+
+**Use when:** Designs are ready for implementation.
+
+### Use Figma Dev Mode
+
+Dev Mode lets developers:
+- Inspect spacing and dimensions
+- Copy CSS properties
+- See component structure
+- Access design tokens
+
+### What to Document
+
+| Item | How |
+|------|-----|
+| **All states** | Show default, hover, focus, error, loading on same page |
+| **Responsive behavior** | Desktop, tablet, mobile variants |
+| **Interactions** | Prototype flows or written annotations |
+| **Edge cases** | Empty states, error states, max content |
+| **Accessibility** | Focus order, ARIA needs, keyboard behavior |
+
+### Handoff Checklist
+
+For each screen or component:
+
+- [ ] All visual states documented
+- [ ] Responsive behavior specified
+- [ ] Uses design tokens (not hard-coded values)
+- [ ] Accessibility requirements noted
+- [ ] Linked to design system library
+- [ ] Real content from Contentful (not lorem ipsum)
+
+### Annotation Tips
+
+| Do | Don't |
+|----|-------|
+| Document hover/focus states | Assume developers will guess |
+| Note keyboard interactions | Focus only on mouse behavior |
+| Link to USWDS component docs | Re-explain standard components |
+| Show responsive breakpoints | Design only for desktop |
+
+---
+
 ## Getting Started Checklist
 
-- [ ] Establish Figma file and component naming conventions
-- [ ] Set up team library structure (foundations, components, patterns)
-- [ ] Import and customize USWDS Design Kit
-- [ ] Train team on OOUX/ORCA methodology
-- [ ] Create Object Map for primary product/service
-- [ ] Conduct vocabulary alignment workshop with Content and Engineering
-- [ ] Create service blueprint for core user journey
-- [ ] Set up Tokens Studio for design-to-code token sync
+### If you're mapping a service:
+- [ ] Create service blueprint for core journey
+- [ ] Include cross-functional stakeholders
+- [ ] Document pain points and opportunities
+
+### If you're defining system structure:
+- [ ] Train team on OOUX/ORCA
+- [ ] Create Object Map
+- [ ] Conduct vocabulary alignment with Content and Engineering
+
+### If you're setting up Figma:
+- [ ] Establish file naming conventions
+- [ ] Set up team library structure
+- [ ] Import USWDS Design Kit
+
+### If you're building a design system:
+- [ ] Set up Tokens Studio
+- [ ] Define token naming conventions
+- [ ] Create component documentation standards
+
+### If you're preparing for handoff:
 - [ ] Document handoff process with Front-End team
+- [ ] Create annotation standards
+- [ ] Establish design review cadence
