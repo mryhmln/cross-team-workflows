@@ -23,7 +23,7 @@ The recommendations below prioritize automated syncing, single sources of truth,
 | Actor | Responsibilities | Current Tools |
 |-------|------------------|---------------|
 | Content Designers | Develop form content in multiple languages | Contentful ([best practices](best-practices/contentful.md)) |
-| UX/Service Designers | Design visual form layouts, object modeling, service blueprints | Figma, service blueprints, OOUX/ORCA (under consideration) |
+| UX/Service Designers | Design visual form layouts, object modeling, service blueprints | Figma, service blueprints, OOUX/ORCA ([best practices](best-practices/ux-service-design.md)) |
 | Front-End Developers | Build accessible forms (USWDS), call APIs | React, Zodios clients |
 | Back-End Developers | API architecture, data modeling | Graph data modeling, Domain-Driven Design, MuleSoft API-led connectivity, OpenAPI |
 
@@ -36,7 +36,7 @@ Detailed best practices for each role's tools are documented in the `best-practi
 | Role | Document |
 |------|----------|
 | Content Designers | [Contentful Best Practices](best-practices/contentful.md) |
-| UX/Service Designers | _Coming soon_ |
+| UX/Service Designers | [UX/Service Design Best Practices](best-practices/ux-service-design.md) |
 | Front-End Developers | _Coming soon_ |
 | Back-End Developers | _Coming soon_ |
 
